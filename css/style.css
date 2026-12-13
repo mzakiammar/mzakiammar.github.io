@@ -165,7 +165,7 @@ section { padding: 100px 0; position: relative; }
 .card:hover { border-color: var(--border-strong); }
 
 /* stats */
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: -40px; position: relative; z-index: 2; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -40px; position: relative; z-index: 2; }
 .stat { text-align: center; padding: 1.5rem 1rem; }
 .stat b { display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; }
 .stat span { color: var(--muted); font-size: .85rem; }
@@ -400,7 +400,7 @@ pre.code {
 @media (max-width: 1000px) {
   .hero-grid, .about-grid { grid-template-columns: 1fr; }
   .hero-visual { max-width: 400px; order: -1; }
-  .stats { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+  .stats { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
   .skills-grid, .class-grid, .formats, .pillars, .exp-list, .contact-grid { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
   .class-card.flagship { grid-column: span 2; grid-template-columns: 1fr; }
