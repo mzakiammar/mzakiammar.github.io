@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes · Data, Database Optimization &amp; Software Engineering · Muhammad Zaki 'Ammar</title>
+  <meta name="description" content="Classes in SQL, database optimization, data analysis, BI, Python automation, Java Spring Boot microservices, Kafka, DevOps and RAG/AI engineering." />
+  <meta name="theme-color" content="#05040f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='35%' cy='35%'><stop offset='0' stop-color='%23fff'/><stop offset='.3' stop-color='%23b7a6ff'/><stop offset='1' stop-color='%231d1550'/></radialGradient></defs><circle cx='50' cy='50' r='34' fill='url(%23g)'/><ellipse cx='50' cy='50' rx='48' ry='14' fill='none' stroke='%233fd6ff' stroke-width='5' transform='rotate(-22 50 50)'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-orb"></span>Zaki<span class="grad-text">.</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="classes.html" class="active">Classes</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><span class="pulse"></span>10 classes · Data &amp; Software Engineering</span>
+      <h1>Class <span class="grad-text">catalog</span></h1>
+      <p>Hands-on classes in data, database optimization and software engineering, taught from real production experience in telecom, banking and AI.</p>
+    </div>
+  </header>
+
+  <section id="catalog" style="padding-top:10px">
+    <div class="container">
+      <div class="filters" role="tablist">
+        <button class="filter active" data-filter="all">All classes</button>
+        <button class="filter" data-filter="data">Data &amp; Databases</button>
+        <button class="filter" data-filter="se">Software Engineering</button>
+      </div>
+      <div class="class-grid">
+        <article class="card class-card flagship reveal" data-cat="data">
+          <div class="left">
+            <span class="cat data">★ Flagship · Data</span>
+            <h3>Database Optimization &amp; Query Tuning</h3>
+            <p>Make slow queries fast. Read execution plans, design the right indexes and tune Oracle, PostgreSQL, MySQL and MongoDB like you would in a production banking system.</p>
+            <div class="class-meta"><span>◷ 6 sessions · 18 hours</span><span>◆ Intermediate–Advanced</span></div>
+            <div class="tags"><span class="tag cyan">EXPLAIN ANALYZE</span><span class="tag cyan">Indexing</span><span class="tag">Partitioning</span><span class="tag">Keyset pagination</span><span class="tag pink">Oracle · PostgreSQL · MySQL · MongoDB</span></div>
+            <div class="hero-cta" style="margin-top:.6rem">
+              <a class="btn btn-primary" href="#dbopt">View full syllabus</a>
+              <a class="btn" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Database%20Optimization">Register interest</a>
+            </div>
+          </div>
+          <div>
+            <div class="code-label"><span>-- before: 4.2 s · seq scan on 12M rows</span><b class="bad">slow</b></div>
+<pre class="code"><span class="k">SELECT</span> * <span class="k">FROM</span> transactions
+<span class="k">WHERE</span> <span class="f">DATE</span>(created_at) = <span class="s">'2026-12-01'</span>
+  <span class="k">AND</span> <span class="f">UPPER</span>(status) = <span class="s">'SUCCESS'</span>
+<span class="k">ORDER BY</span> created_at <span class="k">DESC</span>
+<span class="k">OFFSET</span> <span class="n">50000</span> <span class="k">LIMIT</span> <span class="n">50</span>;</pre>
+            <div class="code-label" style="margin-top:1rem"><span>-- after: 3 ms · index range scan</span><b>fast</b></div>
+<pre class="code"><span class="k">CREATE INDEX</span> idx_trx_status_created
+  <span class="k">ON</span> transactions (status, created_at <span class="k">DESC</span>);
+
+<span class="k">SELECT</span> id, amount, created_at <span class="k">FROM</span> transactions
+<span class="k">WHERE</span> status = <span class="s">'SUCCESS'</span>
+  <span class="k">AND</span> created_at &gt;= <span class="s">'2026-12-01'</span> <span class="k">AND</span> created_at &lt; <span class="s">'2026-12-02'</span>
+  <span class="k">AND</span> created_at &lt; :last_seen   <span class="c">-- keyset pagination</span>
+<span class="k">ORDER BY</span> created_at <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="n">50</span>;</pre>
+            <p style="font-size:.78rem;color:var(--dim);margin-top:.6rem">Illustrative example of what we work through in class.</p>
+          </div>
+        </article>
+        <article class="card class-card reveal" data-cat="data">
+          <span class="cat data">Data</span>
+          <h3>SQL Fundamentals to Advanced Analytics</h3>
+          <p>From your first SELECT to window functions and CTEs. Answer real business questions with clean, readable SQL.</p>
+          <div class="class-meta"><span>◷ 6 sessions · 15 hours</span><span>◆ Beginner–Intermediate</span></div>
+          <a class="more" href="#sql">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="data">
+          <span class="cat data">Data</span>
+          <h3>Data Analysis with Python</h3>
+          <p>Clean, explore and visualize data with Pandas and Matplotlib, then take your first steps into machine learning with Scikit-Learn.</p>
+          <div class="class-meta"><span>◷ 6 sessions · 15 hours</span><span>◆ Beginner–Intermediate</span></div>
+          <a class="more" href="#python-data">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="data">
+          <span class="cat data">Data</span>
+          <h3>BI Dashboards &amp; Data Storytelling</h3>
+          <p>Design dashboards people actually use, in Power BI, Tableau or Looker, with Excel and Google Sheets as a foundation.</p>
+          <div class="class-meta"><span>◷ 4 sessions · 10 hours</span><span>◆ Beginner</span></div>
+          <a class="more" href="#bi">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="data">
+          <span class="cat data">Data</span>
+          <h3>Python Automation for Business</h3>
+          <p>Turn days of manual work into minutes. Automate web portals, documents and reports with Selenium, OCR and APIs.</p>
+          <div class="class-meta"><span>◷ 5 sessions · 12 hours</span><span>◆ Intermediate</span></div>
+          <a class="more" href="#automation">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="se">
+          <span class="cat se">Software Engineering</span>
+          <h3>Full-Stack Web with Laravel &amp; React</h3>
+          <p>Build and ship a complete web app: Laravel REST API with JWT auth, a SQL/NoSQL database and a React front end.</p>
+          <div class="class-meta"><span>◷ 8 sessions · 20 hours</span><span>◆ Beginner–Intermediate</span></div>
+          <a class="more" href="#fullstack">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="se">
+          <span class="cat se">Software Engineering</span>
+          <h3>Java Spring Boot Microservices</h3>
+          <p>Design secure, scalable microservices with Spring Boot, OAuth2 SSO and JWT, the way enterprise and banking teams build them.</p>
+          <div class="class-meta"><span>◷ 8 sessions · 24 hours</span><span>◆ Intermediate</span></div>
+          <a class="more" href="#spring">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="se">
+          <span class="cat se">Software Engineering</span>
+          <h3>Event-Driven Systems with Kafka &amp; Spring Batch</h3>
+          <p>Process millions of records reliably with Kafka message queues and Spring Batch jobs.</p>
+          <div class="class-meta"><span>◷ 5 sessions · 15 hours</span><span>◆ Intermediate–Advanced</span></div>
+          <a class="more" href="#kafka">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="se">
+          <span class="cat se">Software Engineering</span>
+          <h3>DevOps: Docker, CI/CD &amp; AWS</h3>
+          <p>Cut deployment time from hours to minutes. Containerize apps and ship them through CI/CD pipelines to AWS EC2 and OpenShift (OKD).</p>
+          <div class="class-meta"><span>◷ 5 sessions · 15 hours</span><span>◆ Intermediate</span></div>
+          <a class="more" href="#devops">View syllabus →</a>
+        </article>
+        <article class="card class-card reveal" data-cat="se">
+          <span class="cat se">Software Engineering</span>
+          <h3>AI Engineering: RAG &amp; Chatbots</h3>
+          <p>Build retrieval-augmented generation pipelines and production chatbots that answer accurately from your own documents.</p>
+          <div class="class-meta"><span>◷ 6 sessions · 18 hours</span><span>◆ Advanced</span></div>
+          <a class="more" href="#rag">View syllabus →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="syllabus">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">// syllabus</span>
+        <h2>What you'll <span class="grad-text">learn</span></h2>
+        <p>Full module breakdown for every class. Each one ends with a project you can showcase.</p>
+      </div>
+      <div class="syl-wrap">
+        <aside class="toc">
+<h4>Syllabus</h4>
+<div class="grp">DATA</div>
+<a href="#dbopt">Database Optimization &amp; Query Tuning</a>
+<a href="#sql">SQL Fundamentals to Advanced Analytics</a>
+<a href="#python-data">Data Analysis with Python</a>
+<a href="#bi">BI Dashboards &amp; Data Storytelling</a>
+<a href="#automation">Python Automation for Business</a>
+<div class="grp">SOFTWARE ENGINEERING</div>
+<a href="#fullstack">Full-Stack Web with Laravel &amp; React</a>
+<a href="#spring">Java Spring Boot Microservices</a>
+<a href="#kafka">Event-Driven Systems with Kafka &amp; Spring Batch</a>
+<a href="#devops">DevOps: Docker, CI/CD &amp; AWS</a>
+<a href="#rag">AI Engineering: RAG &amp; Chatbots</a>
+        </aside>
+        <div class="syllabus">
+        <article class="card syl reveal" id="dbopt">
+          <div class="syl-head">
+            <div>
+              <span class="cat data" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)">Data</span>
+              <h3>Database Optimization &amp; Query Tuning</h3>
+              <p>The flagship class, built from maintaining production queries on core banking systems serving millions of customers. You&#x27;ll learn to find why a query is slow, fix it, and prevent it from happening again.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Intermediate–Advanced</b>
+              <span>Duration</span><b>6 sessions · 18 hours</b>
+              <span>Prereq</span><b>Comfortable writing SELECT, JOIN and GROUP BY</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">PostgreSQL</span><span class="tag">MySQL/MariaDB</span><span class="tag">Oracle</span><span class="tag">MongoDB</span><span class="tag">Docker</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>How databases really work</h4><ul><li>Pages, buffers and the cost of I/O</li><li>B-tree, hash, GIN/GiST and bitmap indexes</li><li>Statistics and the cost-based optimizer</li></ul></div>
+            <div class="module"><h4><span>02</span>Reading execution plans</h4><ul><li>EXPLAIN / EXPLAIN ANALYZE in PostgreSQL &amp; MySQL</li><li>Oracle EXPLAIN PLAN &amp; AUTOTRACE</li><li>Seq scan vs index scan vs index-only scan</li><li>Nested loop, hash and merge joins</li></ul></div>
+            <div class="module"><h4><span>03</span>Indexing strategy</h4><ul><li>Composite index column order</li><li>Covering, partial and functional indexes</li><li>Sargable predicates: why functions on columns kill indexes</li><li>When an index hurts writes</li></ul></div>
+            <div class="module"><h4><span>04</span>Query rewriting</h4><ul><li>Subqueries vs JOINs vs CTEs</li><li>Pagination: OFFSET vs keyset</li><li>Avoiding N+1 queries from the application</li><li>Batching and bulk operations</li></ul></div>
+            <div class="module"><h4><span>05</span>Schema &amp; scale</h4><ul><li>Normalization vs pragmatic denormalization</li><li>Table partitioning (range, list, hash)</li><li>Materialized views &amp; summary tables</li><li>Archiving hot vs cold data</li></ul></div>
+            <div class="module"><h4><span>06</span>Production operations</h4><ul><li>Locks, deadlocks and isolation levels</li><li>Connection pooling (HikariCP, PgBouncer)</li><li>Slow query logs &amp; monitoring</li><li>MongoDB indexing and aggregation tuning</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> Take a real slow workload (provided, or your own) and deliver a tuning report with before/after execution plans and measured speedups.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Database%20Optimization%20%26%20Query%20Tuning">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="sql">
+          <div class="syl-head">
+            <div>
+              <span class="cat data" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)">Data</span>
+              <h3>SQL Fundamentals to Advanced Analytics</h3>
+              <p>A solid SQL foundation for analysts, engineers and anyone who works with data. We use realistic datasets (sales, telecom assets, banking transactions) from the very first session.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Beginner–Intermediate</b>
+              <span>Duration</span><b>6 sessions · 15 hours</b>
+              <span>Prereq</span><b>None</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">DBeaver</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Querying basics</h4><ul><li>SELECT, WHERE, ORDER BY</li><li>Data types &amp; NULL handling</li><li>Filtering patterns</li></ul></div>
+            <div class="module"><h4><span>02</span>Aggregation</h4><ul><li>GROUP BY &amp; HAVING</li><li>CASE WHEN for business rules</li><li>Date &amp; time functions</li></ul></div>
+            <div class="module"><h4><span>03</span>Joining data</h4><ul><li>INNER, LEFT, FULL and self joins</li><li>Join pitfalls &amp; duplicate rows</li><li>Set operations: UNION, INTERSECT</li></ul></div>
+            <div class="module"><h4><span>04</span>Advanced analytics</h4><ul><li>Window functions: ROW_NUMBER, RANK, LAG/LEAD</li><li>Running totals &amp; moving averages</li><li>CTEs and recursive CTEs</li></ul></div>
+            <div class="module"><h4><span>05</span>Data modelling</h4><ul><li>Keys, constraints &amp; normalization</li><li>Star schema basics</li><li>Writing DDL</li></ul></div>
+            <div class="module"><h4><span>06</span>Capstone</h4><ul><li>Build a KPI report end-to-end</li><li>Code review &amp; best practices</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A portfolio-ready SQL analysis answering 10 business questions on a realistic dataset.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20SQL%20Fundamentals%20to%20Advanced%20Analytics">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="python-data">
+          <div class="syl-head">
+            <div>
+              <span class="cat data" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)">Data</span>
+              <h3>Data Analysis with Python</h3>
+              <p>Go from messy spreadsheets to clear insights. This class mirrors how I approach data work: clean first, explore honestly, then model only when it helps.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Beginner–Intermediate</b>
+              <span>Duration</span><b>6 sessions · 15 hours</b>
+              <span>Prereq</span><b>Basic computer literacy; no prior Python required</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Scikit-Learn</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Python for data</h4><ul><li>Variables, lists, dicts, functions</li><li>Jupyter workflow</li></ul></div>
+            <div class="module"><h4><span>02</span>Pandas essentials</h4><ul><li>Reading Excel/CSV/SQL</li><li>Filtering, grouping, merging</li><li>Pivot tables in code</li></ul></div>
+            <div class="module"><h4><span>03</span>Data cleaning</h4><ul><li>Missing values &amp; outliers</li><li>Text and date wrangling</li><li>Reproducible cleaning scripts</li></ul></div>
+            <div class="module"><h4><span>04</span>Visualization</h4><ul><li>Matplotlib fundamentals</li><li>Choosing the right chart</li><li>Telling a story with data</li></ul></div>
+            <div class="module"><h4><span>05</span>Intro to machine learning</h4><ul><li>Train/test split</li><li>Regression &amp; classification with Scikit-Learn</li><li>Evaluating models honestly</li></ul></div>
+            <div class="module"><h4><span>06</span>Capstone</h4><ul><li>End-to-end analysis notebook</li><li>Presenting findings</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A complete analysis notebook with cleaning, visual insights and a simple predictive model.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Data%20Analysis%20with%20Python">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="bi">
+          <div class="syl-head">
+            <div>
+              <span class="cat data" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)">Data</span>
+              <h3>BI Dashboards &amp; Data Storytelling</h3>
+              <p>Learn to turn raw tables into decisions. Includes the approach I used for a geospatial dashboard mapping hundreds of thousands of network assets.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Beginner</b>
+              <span>Duration</span><b>4 sessions · 10 hours</b>
+              <span>Prereq</span><b>Basic Excel / Google Sheets</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Looker Studio</span><span class="tag">Excel</span><span class="tag">Google Sheets</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Spreadsheet power-ups</h4><ul><li>Lookups, pivots, dynamic arrays</li><li>Data validation &amp; clean structure</li></ul></div>
+            <div class="module"><h4><span>02</span>Data modelling for BI</h4><ul><li>Fact &amp; dimension tables</li><li>Relationships and measures (DAX basics)</li></ul></div>
+            <div class="module"><h4><span>03</span>Dashboard design</h4><ul><li>Layout, hierarchy &amp; colour</li><li>KPIs, filters and drill-downs</li><li>Maps &amp; geospatial visuals</li></ul></div>
+            <div class="module"><h4><span>04</span>Storytelling &amp; delivery</h4><ul><li>Building a narrative</li><li>Publishing &amp; refresh schedules</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A published, interactive dashboard built on a realistic operational dataset.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20BI%20Dashboards%20%26%20Data%20Storytelling">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="automation">
+          <div class="syl-head">
+            <div>
+              <span class="cat data" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)">Data</span>
+              <h3>Python Automation for Business</h3>
+              <p>The same toolkit I use to automate multi-million record workflows at Huawei: browser automation, document extraction and API integration, done safely and reliably.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Intermediate</b>
+              <span>Duration</span><b>5 sessions · 12 hours</b>
+              <span>Prereq</span><b>Basic Python</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Selenium</span><span class="tag">PyAutoGUI</span><span class="tag">PyTesseract (OCR)</span><span class="tag">PyMuPDF</span><span class="tag">Requests</span><span class="tag">Pandas</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Automation mindset</h4><ul><li>Finding high-value manual tasks</li><li>Designing robust, restartable scripts</li></ul></div>
+            <div class="module"><h4><span>02</span>Web automation</h4><ul><li>Selenium locators &amp; waits</li><li>Handling logins, downloads &amp; tables</li><li>Headless runs</li></ul></div>
+            <div class="module"><h4><span>03</span>Documents &amp; OCR</h4><ul><li>PDF extraction with PyMuPDF</li><li>OCR with PyTesseract</li><li>Turning documents into structured data</li></ul></div>
+            <div class="module"><h4><span>04</span>APIs &amp; integration</h4><ul><li>REST APIs with Requests</li><li>Message queues overview</li><li>Writing results back to Excel / DB</li></ul></div>
+            <div class="module"><h4><span>05</span>Running in production</h4><ul><li>Scheduling, logging &amp; alerts</li><li>Error handling &amp; retries</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A working automation that replaces one of your own repetitive tasks, with logs and error handling.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Python%20Automation%20for%20Business">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="fullstack">
+          <div class="syl-head">
+            <div>
+              <span class="cat se" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)">Software Engineering</span>
+              <h3>Full-Stack Web with Laravel &amp; React</h3>
+              <p>The stack I used to deliver commercial websites at EBM SciTech, taught as one project from database design to deployment.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Beginner–Intermediate</b>
+              <span>Duration</span><b>8 sessions · 20 hours</b>
+              <span>Prereq</span><b>HTML/CSS and basic programming</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">React.js</span><span class="tag">JWT</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Web fundamentals</h4><ul><li>HTTP, REST and JSON</li><li>Project structure &amp; git</li></ul></div>
+            <div class="module"><h4><span>02</span>Laravel API</h4><ul><li>Routing, controllers, Eloquent</li><li>Validation &amp; error handling</li></ul></div>
+            <div class="module"><h4><span>03</span>Data layer</h4><ul><li>MySQL migrations &amp; relations</li><li>MongoDB with Laravel</li></ul></div>
+            <div class="module"><h4><span>04</span>Authentication</h4><ul><li>JWT auth flow</li><li>Roles &amp; permissions</li></ul></div>
+            <div class="module"><h4><span>05</span>React front end</h4><ul><li>Components, state &amp; hooks</li><li>Consuming the API</li></ul></div>
+            <div class="module"><h4><span>06</span>Ship it</h4><ul><li>Deploy to a VPS</li><li>Basic security checklist</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A deployed full-stack app (e.g. a Kanban tracker) with authentication and a clean API.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Full-Stack%20Web%20with%20Laravel%20%26%20React">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="spring">
+          <div class="syl-head">
+            <div>
+              <span class="cat se" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)">Software Engineering</span>
+              <h3>Java Spring Boot Microservices</h3>
+              <p>Based on building AI chatbot microservices and maintaining core banking systems. Learn the patterns that keep large Java systems maintainable.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Intermediate</b>
+              <span>Duration</span><b>8 sessions · 24 hours</b>
+              <span>Prereq</span><b>Java OOP basics</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Java 17+</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">OAuth2</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Spring Boot foundations</h4><ul><li>Dependency injection</li><li>REST controllers &amp; DTOs</li><li>Configuration &amp; profiles</li></ul></div>
+            <div class="module"><h4><span>02</span>Persistence</h4><ul><li>Spring Data JPA</li><li>Transactions</li><li>Avoiding N+1 and slow queries</li></ul></div>
+            <div class="module"><h4><span>03</span>Security</h4><ul><li>Spring Security</li><li>OAuth2 SSO &amp; JWT</li><li>Securing service-to-service calls</li></ul></div>
+            <div class="module"><h4><span>04</span>Microservice patterns</h4><ul><li>Service boundaries</li><li>API gateway &amp; service discovery</li><li>Resilience: retries, timeouts, circuit breakers</li></ul></div>
+            <div class="module"><h4><span>05</span>Testing &amp; quality</h4><ul><li>Unit &amp; integration tests</li><li>Testcontainers</li><li>QA and release readiness</li></ul></div>
+            <div class="module"><h4><span>06</span>Observability</h4><ul><li>Structured logging</li><li>Metrics &amp; health checks</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A set of secured, tested microservices running in Docker with a single sign-on flow.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Java%20Spring%20Boot%20Microservices">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="kafka">
+          <div class="syl-head">
+            <div>
+              <span class="cat se" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)">Software Engineering</span>
+              <h3>Event-Driven Systems with Kafka &amp; Spring Batch</h3>
+              <p>Learn the event-driven and batch patterns behind large-scale data pipelines and B2B integrations.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Intermediate–Advanced</b>
+              <span>Duration</span><b>5 sessions · 15 hours</b>
+              <span>Prereq</span><b>Spring Boot basics</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Apache Kafka</span><span class="tag">Spring Kafka</span><span class="tag">Spring Batch</span><span class="tag">Docker</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Why event-driven</h4><ul><li>Sync vs async</li><li>Topics, partitions, consumer groups</li></ul></div>
+            <div class="module"><h4><span>02</span>Kafka with Spring</h4><ul><li>Producers &amp; consumers</li><li>Serialization &amp; schemas</li><li>Error handling &amp; dead-letter topics</li></ul></div>
+            <div class="module"><h4><span>03</span>Spring Batch</h4><ul><li>Jobs, steps, readers &amp; writers</li><li>Chunking and restartability</li></ul></div>
+            <div class="module"><h4><span>04</span>Reliability at scale</h4><ul><li>Idempotency &amp; exactly-once thinking</li><li>Monitoring lag &amp; throughput</li></ul></div>
+            <div class="module"><h4><span>05</span>Capstone</h4><ul><li>Build a B2B integration pipeline</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> An end-to-end pipeline that ingests, processes and delivers a large dataset through Kafka and Spring Batch.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20Event-Driven%20Systems%20with%20Kafka%20%26%20Spring%20Batch">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="devops">
+          <div class="syl-head">
+            <div>
+              <span class="cat se" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)">Software Engineering</span>
+              <h3>DevOps: Docker, CI/CD &amp; AWS</h3>
+              <p>The deployment workflow I used to ship AI engines to OKD and AWS, including the release-readiness checks that prevent failed deployments.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Intermediate</b>
+              <span>Duration</span><b>5 sessions · 15 hours</b>
+              <span>Prereq</span><b>Comfortable with the command line and one backend language</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Docker</span><span class="tag">GitHub Actions / GitLab CI</span><span class="tag">OKD</span><span class="tag">AWS EC2</span><span class="tag">AWS SDK</span><span class="tag">MinIO</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>Containers</h4><ul><li>Dockerfiles &amp; multi-stage builds</li><li>Docker Compose for local stacks</li></ul></div>
+            <div class="module"><h4><span>02</span>CI/CD pipelines</h4><ul><li>Build, test, scan, deploy</li><li>Environments &amp; secrets</li></ul></div>
+            <div class="module"><h4><span>03</span>Cloud deployment</h4><ul><li>AWS EC2 &amp; S3 / MinIO</li><li>OKD / OpenShift basics</li></ul></div>
+            <div class="module"><h4><span>04</span>Release engineering</h4><ul><li>Pre-deployment validation</li><li>Rollbacks &amp; blue-green deploys</li></ul></div>
+            <div class="module"><h4><span>05</span>Capstone</h4><ul><li>Automate deployment of your own app</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A fully automated pipeline that tests and deploys a containerized app to the cloud.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20DevOps:%20Docker,%20CI/CD%20%26%20AWS">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        <article class="card syl reveal" id="rag">
+          <div class="syl-head">
+            <div>
+              <span class="cat se" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)">Software Engineering</span>
+              <h3>AI Engineering: RAG &amp; Chatbots</h3>
+              <p>Based on designing RAG pipelines that reached around 90% response accuracy. Covers retrieval, prompt design, evaluation and secure deployment.</p>
+            </div>
+            <div class="syl-info">
+              <span>Level</span><b>Advanced</b>
+              <span>Duration</span><b>6 sessions · 18 hours</b>
+              <span>Prereq</span><b>Backend development experience (Python or Java)</b>
+            </div>
+          </div>
+          <div class="tags" style="margin:0 0 1.2rem"><span class="tag">Python / Java Spring</span><span class="tag">vector databases</span><span class="tag">LLM APIs</span><span class="tag">MinIO</span><span class="tag">Docker</span><span class="tag">AWS</span></div>
+          <div class="modules">
+            <div class="module"><h4><span>01</span>LLM fundamentals</h4><ul><li>Tokens, context windows, prompting</li><li>When to use RAG vs fine-tuning</li></ul></div>
+            <div class="module"><h4><span>02</span>Ingestion</h4><ul><li>Chunking strategies</li><li>Embeddings &amp; vector stores</li><li>OCR for scanned documents</li></ul></div>
+            <div class="module"><h4><span>03</span>Retrieval quality</h4><ul><li>Hybrid search &amp; re-ranking</li><li>Metadata filtering</li><li>Prompt templates with citations</li></ul></div>
+            <div class="module"><h4><span>04</span>Evaluation</h4><ul><li>Building an eval set</li><li>Measuring accuracy &amp; hallucination</li></ul></div>
+            <div class="module"><h4><span>05</span>Production</h4><ul><li>Secure APIs with OAuth2/JWT</li><li>Caching, cost &amp; latency</li><li>Deployment &amp; monitoring</li></ul></div>
+            <div class="module"><h4><span>06</span>Capstone</h4><ul><li>A chatbot over your own documents</li></ul></div>
+          </div>
+          <div class="outcome"><b>Final project:</b> A deployed RAG chatbot over a real document set, with an evaluation report.</div>
+          <div class="syl-actions">
+            <a class="btn btn-primary" href="mailto:zakiammar8@gmail.com?subject=Class%20inquiry%3A%20AI%20Engineering:%20RAG%20%26%20Chatbots">Register interest</a>
+            <a class="btn" href="#catalog">Back to catalog</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Need a <span class="grad-text">custom</span> curriculum?</h2>
+        <p>Every class is available as 1-on-1 mentoring, a group cohort, or a corporate workshop tailored to your team's stack and data.</p>
+        <div class="hero-cta">
+          <a href="mailto:zakiammar8@gmail.com?subject=Custom%20training%20inquiry" class="btn btn-primary">Request a custom class</a>
+          <a href="teaching.html#formats" class="btn">Compare formats</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <span>© <span data-year></span> Muhammad Zaki 'Ammar · Crafted among the stars ✦</span>
+      <span><a href="index.html">Portfolio</a> · <a href="teaching.html">Teaching</a> · <a href="index.html#contact">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
