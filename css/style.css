@@ -56,7 +56,7 @@ img { max-width: 100%; display: block; }
   backdrop-filter: blur(14px);
   border-color: var(--border);
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav-inner { display: flex; align-items: center; justify-content: flex-end; height: 72px; }
 .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; display: flex; align-items: center; gap: .55rem; }
 .logo-orb {
   width: 26px; height: 26px; border-radius: 50%;
@@ -261,7 +261,7 @@ section { padding: 100px 0; position: relative; }
 .cta-band .hero-cta { justify-content: center; position: relative; z-index: 1; }
 
 /* contact */
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .contact-card { display: flex; flex-direction: column; gap: .6rem; }
 .contact-card svg { width: 28px; height: 28px; color: var(--cyan); }
 .contact-card h3 { font-family: var(--font-display); font-size: 1.1rem; }
