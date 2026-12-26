@@ -237,6 +237,19 @@
     document.querySelectorAll(".syl").forEach(s => sio.observe(s));
   }
 
+  /* ---------- Image lightbox ---------- */
+  const box = document.querySelector(".lightbox");
+  if (box) {
+    const big = box.querySelector("img");
+    document.querySelectorAll(".zoom").forEach(b => b.addEventListener("click", () => {
+      big.src = b.dataset.full;
+      big.alt = b.querySelector("img").alt;
+      box.showModal();
+      box.scrollTop = 0;
+    }));
+    box.addEventListener("click", e => { if (e.target !== big) box.close(); });
+  }
+
   /* ---------- Year ---------- */
   document.querySelectorAll("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 })();

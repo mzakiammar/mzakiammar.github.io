@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
   <canvas id="space" aria-hidden="true"></canvas>
@@ -26,6 +26,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#awards">Awards</a></li>
         <li><a href="teaching.html">Teaching</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -66,7 +67,7 @@
         <canvas id="galaxy" aria-label="Animated spiral galaxy"></canvas>
         <div class="orbit-badge b1"><span class="dot" style="background:var(--cyan)"></span>AI &amp; RAG Engineering</div>
         <div class="orbit-badge b2"><span class="dot" style="background:var(--pink)"></span>Automation @ Huawei</div>
-        <div class="orbit-badge b3"><span class="dot" style="background:var(--gold)"></span>3× Galloping Horse Award</div>
+        <div class="orbit-badge b3"><span class="dot" style="background:var(--gold)"></span>4× Galloping Horse Award</div>
       </div>
     </div>
     <div class="scroll-hint">SCROLL<span></span></div>
@@ -227,7 +228,7 @@
     </div>
   </section>
 
-  <!-- EDUCATION / ORG / AWARDS -->
+  <!-- EDUCATION / ORG -->
   <section id="education">
     <div class="container">
       <div class="section-head reveal">
@@ -255,16 +256,76 @@
           </ul>
         </div>
       </div>
-      <div class="awards">
-        <div class="card award reveal">
-          <div class="award-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div>
-          <div><h3>Huawei Galloping Horse Award</h3><p>Received three times: January, April and November 2026</p></div>
-        </div>
-        <div class="card award reveal">
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">// awards</span>
+        <h2>Awards &amp; <span class="grad-text">recognition</span></h2>
+        <p>Recognition received at Huawei for project delivery, automation and digital transformation. Select an image to enlarge it.</p>
+      </div>
+      <h3 class="award-group reveal">Huawei Galloping Horse Award</h3>
+      <div class="gallops">
+        <article class="card gallop reveal">
+          <button class="zoom" type="button" data-full="img/awards/galloping-january-2026.jpg" aria-label="Enlarge Galloping Horse Award certificate, January 2026">
+            <img src="img/awards/galloping-january-2026.jpg" alt="Galloping Horse Award certificate for Muhammad Zaki Ammar, January 2026" width="1225" height="574" loading="lazy" />
+          </button>
+          <div class="gallop-body"><span class="t-date">January 2026</span><h4>Project Acceptance &amp; RPA</h4><p>Achieved 100% BAST by accelerating project progress with RPA.</p></div>
+        </article>
+        <article class="card gallop reveal">
+          <button class="zoom" type="button" data-full="img/awards/galloping-april-2026.jpg" aria-label="Enlarge Galloping Horse Award certificate, April 2026">
+            <img src="img/awards/galloping-april-2026.jpg" alt="Galloping Horse Award certificate for Muhammad Zaki Ammar, April 2026" width="1144" height="539" loading="lazy" />
+          </button>
+          <div class="gallop-body"><span class="t-date">April 2026</span><h4>Metro to OTN Migration</h4><p>Successfully implemented the Metro to OTN Migration Project for TREG-5, on time and with customer satisfaction.</p></div>
+        </article>
+        <article class="card gallop reveal">
+          <button class="zoom" type="button" data-full="img/awards/galloping-november-2026.jpg" aria-label="Enlarge Galloping Horse Award certificate, November 2026">
+            <img src="img/awards/galloping-november-2026.jpg" alt="Galloping Horse Award certificate for Muhammad Zaki Ammar, November 2026" width="1259" height="870" loading="lazy" />
+          </button>
+          <div class="gallop-body"><span class="t-date">November 2026</span><h4>Golden Seed Initiator</h4><p>Pioneered the digitalization program that transformed manual workflows into streamlined digital processes, while uplifting IRO team capability through knowledge sharing and hands-on enablement.</p></div>
+        </article>
+        <article class="card gallop reveal">
+          <button class="zoom" type="button" data-full="img/awards/galloping-december-2026.jpg" aria-label="Enlarge Galloping Horse Award certificate, December 2026">
+            <img src="img/awards/galloping-december-2026.jpg" alt="Galloping Horse Award certificate for Muhammad Zaki Ammar, December 2026" width="1075" height="543" loading="lazy" />
+          </button>
+          <div class="gallop-body"><span class="t-date">December 2026</span><h4>Digital Transformation Trainer</h4><p>Served as a trainer for the digital transformation program, guiding the IRO team from manual workflows to streamlined digital processes through knowledge sharing and hands-on enablement.</p></div>
+        </article>
+      </div>
+      <h3 class="award-group reveal">FWM Monthly Stars</h3>
+      <div class="stars-grid">
+        <article class="card star reveal">
+          <button class="zoom" type="button" data-full="img/awards/fwm-stars-october-2026.jpg" aria-label="Enlarge FWM October Monthly Stars poster">
+            <img src="img/awards/fwm-stars-october-2026.jpg" alt="FWM October Monthly Stars poster highlighting Muhammad Zaki Ammar" width="1587" height="2244" loading="lazy" />
+          </button>
+          <div>
+            <span class="t-date">October 2026</span>
+            <h4>FWM October Monthly Stars</h4>
+            <div class="star-sub">Golden Seed Initiator</div>
+            <p>Recognized for initiating the Golden Seed Program under Digitalization, Automation &amp; Intelligence.</p>
+            <img src="img/awards/fwm-stars-october-2026-detail.jpg" alt="Golden Seed Initiator: Muhammad Zaki Ammar" width="560" height="236" loading="lazy" />
+          </div>
+        </article>
+        <article class="card star reveal">
+          <button class="zoom" type="button" data-full="img/awards/fwm-stars-november-2026.jpg" aria-label="Enlarge FWM November Monthly Stars poster">
+            <img src="img/awards/fwm-stars-november-2026.jpg" alt="FWM November Monthly Stars poster highlighting Muhammad Zaki Ammar" width="1587" height="2244" loading="lazy" />
+          </button>
+          <div>
+            <span class="t-date">November 2026</span>
+            <h4>FWM November Monthly Stars</h4>
+            <div class="star-sub">Golden Seed Program Trainer</div>
+            <p>Recognized as a trainer of the Golden Seed Program under Digitalization, Automation &amp; Intelligence.</p>
+            <img src="img/awards/fwm-stars-november-2026-detail.jpg" alt="Golden Seed Program Trainer: Muhammad Zaki Ammar" width="660" height="238" loading="lazy" />
+          </div>
+        </article>
+      </div>
+      <h3 class="award-group reveal">Other awards</h3>
+      <div class="card award reveal">
           <div class="award-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></div>
           <div><h3>PMW × TOP ITB 2021</h3><p>Grant awardee</p></div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -319,6 +380,11 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <dialog class="lightbox" aria-label="Enlarged image">
+    <button type="button" class="lightbox-close" aria-label="Close">×</button>
+    <img alt="" />
+  </dialog>
+
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
